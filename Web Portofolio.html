@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio | M. Faiz Pasha Hendry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f3f6fc;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #5b6477;
+    --border: #e2e7f0;
+    --accent: #2563eb;
+    --accent2: #f59e0b;
+    --accent-soft: #e8f0ff;
+    --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+    --radius: 16px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1020;
+    --bg-soft: #121a2e;
+    --card: #17213a;
+    --text: #eef2fa;
+    --muted: #a3acc2;
+    --border: #253150;
+    --accent: #60a5fa;
+    --accent2: #fbbf24;
+    --accent-soft: #1d2a4a;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    transition: background .3s, color .3s;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1100px, 92%); margin: 0 auto; }
+
+  /* NAVBAR */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; gap: 6px; }
+  .logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 28px; align-items: center; list-style: none; }
+  .nav-links a { color: var(--muted); font-weight: 500; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 1.1rem;
+  }
+  .menu-btn { display: none; }
+
+  /* BUTTON */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
+    font-weight: 600; border: 1px solid transparent; cursor: pointer; font-family: inherit; font-size: 1rem;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .btn-outline { border-color: var(--border); background: var(--card); color: var(--text); }
+
+  section { padding: 90px 0; }
+  .section-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 10px; }
+  .section-sub { color: var(--muted); margin-bottom: 40px; max-width: 620px; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+
+  /* HERO */
+  .hero { padding: 110px 0 100px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at 70% 30%, #000 0%, transparent 65%);
+  }
+  .hero-inner { max-width: 780px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent);
+    padding: 6px 14px; border-radius: 99px; font-size: .9rem; font-weight: 600; margin-bottom: 20px;
+  }
+  .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.5rem); line-height: 1.15; font-weight: 800; margin-bottom: 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero .role { font-weight: 700; color: var(--text); margin-bottom: 14px; font-size: 1.1rem; }
+  .hero p.tagline { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; max-width: 600px; }
+  .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+  .hero-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--border); font-weight: 600; font-size: .9rem;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 36px; margin-top: 44px; flex-wrap: wrap; }
+  .hero-stats strong { display: block; font-size: 1.8rem; font-weight: 800; }
+  .hero-stats small { color: var(--muted); }
+
+  /* PROJECTS */
+  #projects { background: var(--bg-soft); }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+  .filter-btn {
+    padding: 8px 18px; border-radius: 99px; border: 1px solid var(--border); background: var(--card);
+    color: var(--muted); cursor: pointer; font-family: inherit; font-weight: 600;
+  }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 26px; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; transition: transform .25s, box-shadow .25s; display: flex; flex-direction: column;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .thumb { height: 140px; display: grid; place-items: center; color: #fff; font-size: 3rem; position: relative; }
+  .thumb .cat {
+    position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,.92); color: #111827;
+    font-size: .75rem; padding: 4px 10px; border-radius: 99px; font-weight: 700;
+  }
+  .project-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+  .meta { color: var(--accent); font-size: .82rem; font-weight: 700; margin-bottom: 4px; }
+  .project-body h3 { font-size: 1.15rem; margin-bottom: 4px; }
+  .org { color: var(--muted); font-size: .88rem; margin-bottom: 10px; }
+  .project-body p.short { color: var(--muted); font-size: .95rem; margin-bottom: 16px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tag { background: var(--accent-soft); color: var(--accent); font-size: .78rem; padding: 4px 10px; border-radius: 8px; font-weight: 600; }
+  .read-more { color: var(--accent); font-weight: 700; }
+  .read-more:hover { text-decoration: underline; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; }
+  .about-text p { color: var(--muted); margin-bottom: 16px; }
+  .skill-group { margin-bottom: 24px; }
+  .skill-group h4 { font-size: .95rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card);
+    font-weight: 600; font-size: .92rem; transition: border-color .2s, transform .2s;
+  }
+  .chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .chip.soft { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .edu-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; margin-bottom: 30px; display: flex; gap: 16px; align-items: center;
+  }
+  .edu-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--accent-soft); display: grid; place-items: center; font-size: 1.5rem; flex-shrink: 0; }
+  .edu-card small { color: var(--muted); display: block; }
+  .timeline { margin-top: 26px; border-left: 2px solid var(--border); padding-left: 22px; }
+  .timeline-item { position: relative; margin-bottom: 22px; }
+  .timeline-item::before {
+    content: ""; position: absolute; left: -30px; top: 6px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--accent); border: 3px solid var(--bg);
+  }
+  .timeline-item small { color: var(--accent); font-weight: 700; }
+  .timeline-item h4 { margin: 2px 0; }
+  .timeline-item p { color: var(--muted); font-size: .93rem; }
+
+  /* CONTACT */
+  #contact { background: var(--bg-soft); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; }
+  .contact-info { display: flex; flex-direction: column; gap: 16px; }
+  .info-card {
+    display: flex; gap: 14px; align-items: center; background: var(--card);
+    border: 1px solid var(--border); padding: 18px; border-radius: var(--radius); word-break: break-word;
+  }
+  a.info-card:hover { border-color: var(--accent); }
+  .info-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; font-size: 1.3rem; flex-shrink: 0; }
+  .info-card small { color: var(--muted); display: block; }
+  form { background: var(--card); border: 1px solid var(--border); padding: 28px; border-radius: var(--radius); }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .95rem; }
+  .field input, .field textarea {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-family: inherit; font-size: 1rem;
+  }
+  .field input:focus, .field textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .field textarea { min-height: 130px; resize: vertical; }
+  .error { color: #ef4444; font-size: .85rem; margin-top: 4px; display: none; }
+  .form-msg { margin-top: 14px; font-weight: 600; color: #16a34a; display: none; }
+
+  /* DETAIL PAGE */
+  #detail-view { display: none; padding: 50px 0 90px; }
+  .back-link { display: inline-flex; gap: 8px; color: var(--muted); font-weight: 600; margin-bottom: 26px; }
+  .back-link:hover { color: var(--accent); }
+  .detail-banner {
+    padding: 30px 32px; border-radius: 22px; color: #fff; margin-bottom: 36px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .detail-banner .icon { font-size: 3.2rem; line-height: 1; }
+  .detail-banner small { display: block; opacity: .9; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: .78rem; }
+  .detail-banner h1 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); line-height: 1.2; }
+  .detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+  .detail-main h3 { margin: 28px 0 12px; }
+  .detail-main h3:first-of-type { margin-top: 20px; }
+  .detail-main p { color: var(--muted); margin-bottom: 14px; }
+  .detail-main ul { padding-left: 20px; color: var(--muted); }
+  .detail-main li { margin-bottom: 8px; }
+  .side-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; position: sticky; top: 90px; }
+  .side-row { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .side-row:last-of-type { border-bottom: none; }
+  .side-row small { color: var(--muted); display: block; }
+  .side-row strong { font-weight: 600; }
+  .side-card .btn { width: 100%; justify-content: center; margin-top: 12px; }
+  .nav-projects { display: flex; justify-content: space-between; gap: 16px; margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--border); }
+  .nav-projects a { flex: 1; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+  .nav-projects a:hover { border-color: var(--accent); }
+  .nav-projects small { color: var(--muted); display: block; }
+  .nav-projects a.next { text-align: right; }
+
+  footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--muted); text-align: center; font-size: .9rem; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 860px) {
+    .about-grid, .contact-grid, .detail-grid { grid-template-columns: 1fr; }
+    .side-card { position: static; }
+    .menu-btn { display: grid; }
+    .nav-links {
+      position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: var(--bg); border-bottom: 1px solid var(--border); display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a { display: block; padding: 14px 4%; }
+    .detail-banner { padding: 24px; }
+  }
+  @media (max-width: 520px) {
+    .hero-stats { gap: 22px; }
+    .nav-projects { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo" id="logo"></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-link="home">Home</a></li>
+      <li><a href="#projects" data-link="projects">Projects</a></li>
+      <li><a href="#about" data-link="about">About</a></li>
+      <li><a href="#contact" data-link="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" title="Ganti tema">🌙</button>
+      <button class="icon-btn menu-btn" id="menuBtn" title="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HALAMAN UTAMA ============ -->
+<main id="main-view">
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="badge" id="heroBadge"></div>
+      <h1>Halo, saya <span id="heroName"></span></h1>
+      <div class="role" id="heroRole"></div>
+      <p class="tagline" id="heroTagline"></p>
+      <div class="hero-chips">
+        <span class="hero-chip">⚡ <span id="heroField"></span></span>
+        <span class="hero-chip">📍 <span id="heroLoc"></span></span>
+      </div>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">Lihat Pengalaman →</a>
+        <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <span class="eyebrow">Pengalaman & Proyek</span>
+      <h2 class="section-title">Yang Pernah Saya Kerjakan</h2>
+      <p class="section-sub">Kerja praktik, kompetisi, dan proyek kuliah di bidang sistem kelistrikan. Klik salah satu kartu untuk melihat detailnya.</p>
+      <div class="filters" id="filters"></div>
+      <div class="project-grid" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-text reveal">
+        <span class="eyebrow">Tentang Saya</span>
+        <h2 class="section-title">Kenalan Dulu</h2>
+        <div id="aboutText"></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+      <div class="reveal">
+        <h3 style="margin-bottom:16px">Pendidikan</h3>
+        <div class="edu-card" id="eduCard"></div>
+        <h3 style="margin-bottom:16px">Keahlian</h3>
+        <div id="skills"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <span class="eyebrow">Kontak</span>
+      <h2 class="section-title">Mari Terhubung</h2>
+      <p class="section-sub">Terbuka untuk kesempatan magang, kerja, maupun kolaborasi proyek di bidang kelistrikan. Silakan kirim pesan lewat formulir di bawah ini.</p>
+      <div class="contact-grid">
+        <div class="contact-info" id="contactInfo"></div>
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="fName">Nama</label>
+            <input id="fName" type="text" placeholder="Nama lengkap">
+            <div class="error">Nama wajib diisi.</div>
+          </div>
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" type="email" placeholder="nama@email.com">
+            <div class="error">Masukkan email yang valid.</div>
+          </div>
+          <div class="field">
+            <label for="fMsg">Pesan</label>
+            <textarea id="fMsg" placeholder="Tulis pesan Anda..."></textarea>
+            <div class="error">Pesan minimal 10 karakter.</div>
+          </div>
+          <button class="btn btn-primary" type="submit">Kirim Pesan ✉️</button>
+          <div class="form-msg" id="formMsg">Terima kasih! Aplikasi email Anda akan terbuka untuk mengirim pesan.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ HALAMAN DETAIL ============ -->
+<div id="detail-view">
+  <div class="container" id="detailContent"></div>
+</div>
+
+<footer>
+  <div class="container">© <span id="year"></span> <span id="footName"></span> · Teknologi Rekayasa Elektro, Universitas Gadjah Mada</div>
+</footer>
+
+<script>
+/* =========================================================
+   DATA PROFIL (ubah di sini jika ada perubahan)
+   ========================================================= */
+const PROFILE = {
+  name: "M. Faiz Pasha Hendry",
+  nickname: "Faiz",
+  badge: "Terbuka untuk magang & kerja",
+  role: "Mahasiswa D4 Teknologi Rekayasa Elektro, UGM",
+  field: "Sistem Kelistrikan",
+  location: "Yogyakarta, Indonesia",
+  tagline: "Tertarik pada perancangan dan analisis sistem kelistrikan. Terbiasa menggunakan ETAP, AutoCAD, dan PowerFactory untuk mendukung studi maupun pekerjaan teknis.",
+  about: [
+    "Saya mahasiswa Program Studi Teknologi Rekayasa Elektro, Universitas Gadjah Mada, dengan ketertarikan pada perancangan dan analisis sistem kelistrikan.",
+    "Saya terbiasa mengoperasikan perangkat lunak analisis dan perancangan seperti ETAP, AutoCAD, dan PowerFactory untuk mendukung studi maupun pekerjaan teknis.",
+    "Saya dikenal sebagai pribadi yang teliti, disiplin, dan mampu bekerja secara efektif dalam tim. Saya memiliki motivasi tinggi untuk terus belajar dan siap memberikan kontribusi terbaik bagi perusahaan."
+  ],
+  education: { school: "Universitas Gadjah Mada", program: "D4 Teknologi Rekayasa Elektro", period: "2024 – Sekarang", gpa: "3.41 / 4.00" },
+  email: "mfaizpashahendry@mail.ugm.ac.id",
+  phone: "+62 8117810506",
+  whatsapp: "628117810506",
+  linkedin: "" // isi jika ada, misalnya "https://linkedin.com/in/namakamu"
+};
+
+const SKILLS = [
+  { group: "Analisis Sistem Tenaga", icon: "⚡", items: ["ETAP", "PowerFactory"] },
+  { group: "Desain & Simulasi", icon: "📐", items: ["AutoCAD", "EasyEDA", "FluidSIM"] },
+  { group: "Olah Data & Dokumen", icon: "📊", items: ["Origin", "Ms. Excel", "Ms. Word"] },
+  { group: "Soft Skill", icon: "🤝", soft: true, items: ["Teliti", "Disiplin", "Kerja Tim", "Cepat Belajar"] }
+];
+
+const TIMELINE = [
+  { year: "Juli 2026", title: "Kerja Praktik · PT PLN Indonesia Power UBP Keramasan", desc: "Divisi Operasi dan Pemeliharaan, Palembang." },
+  { year: "Juni 2026", title: "Peserta Kompetisi SUMOBOT RC", desc: "Technocorner Universitas Gadjah Mada." },
+  { year: "2024", title: "Panitia Dies Natalis Ikatan Keluarga Mahasiswa", desc: "Divisi Perlengkapan dan Konsumsi: merencanakan, mengadakan, dan mendistribusikan perlengkapan serta konsumsi acara, juga berkoordinasi dengan seluruh divisi." }
+];
+
+const PROJECTS = [
+  {
+    id: "kerja-praktik-pln",
+    title: "Kerja Praktik di PLTGU Keramasan",
+    category: "Kerja Praktik",
+    period: "Juli 2026",
+    org: "PT PLN Indonesia Power UBP Keramasan",
+    location: "Palembang",
+    icon: "🏭",
+    colors: ["#2563eb", "#0ea5e9"],
+    short: "Pemeliharaan rutin unit PLTGU dan analisis sistem eksitasi pada Gas Turbine Generator.",
+    description: "Kerja praktik di Divisi Operasi dan Pemeliharaan PT PLN Indonesia Power UBP Keramasan. Selama kegiatan ini saya terlibat dalam pemeliharaan unit Pembangkit Listrik Tenaga Gas dan Uap (PLTGU) serta mempelajari sistem eksitasi pada generator turbin gas.",
+    background: "Keandalan unit pembangkit bergantung pada pemeliharaan yang teratur dan evaluasi kinerja peralatan, terutama sistem eksitasi yang mengatur tegangan keluaran generator.",
+    tasks: [
+      "Melaksanakan maintenance rutin pada unit PLTGU untuk membantu memastikan keandalan dan kelancaran operasional sistem kelistrikan.",
+      "Menyusun laporan analisis teknis terkait sistem eksitasi pada Gas Turbine Generator.",
+      "Mendokumentasikan evaluasi kinerja peralatan unit sebagai acuan operasional."
+    ],
+    result: "Laporan analisis teknis sistem eksitasi Gas Turbine Generator beserta dokumentasi evaluasi kinerja peralatan yang dapat dijadikan acuan operasional.",
+    tags: ["PLTGU", "Sistem Eksitasi", "Gas Turbine Generator", "Maintenance"],
+    role: "Mahasiswa Kerja Praktik",
+    link: ""
+  },
+  {
+    id: "sumobot-rc",
+    title: "Kompetisi SUMOBOT RC",
+    category: "Kompetisi",
+    period: "Juni 2026",
+    org: "Technocorner Universitas Gadjah Mada",
+    location: "Yogyakarta",
+    icon: "🤖",
+    colors: ["#f59e0b", "#ef4444"],
+    short: "Merancang, merakit, dan menguji robot sumo berbasis radio control untuk kompetisi.",
+    description: "Kompetisi robot sumo yang diselenggarakan Technocorner UGM. Bersama tim, saya merancang dan membangun robot sumo yang dikendalikan dengan radio control (RC).",
+    background: "Robot sumo harus mampu mendorong lawan keluar arena, sehingga sistem kelistrikan, motor penggerak, dan rangka mekaniknya perlu dirancang seimbang dan tetap andal selama pertandingan.",
+    tasks: [
+      "Merancang, merakit, dan menguji coba robot sumo berbasis RC dengan memastikan spesifikasi teknis kelistrikan dan mekanik berjalan optimal.",
+      "Melakukan troubleshooting pada komponen elektro robot secara cepat dan presisi selama persiapan dan pertandingan.",
+      "Berkolaborasi dengan tim merumuskan strategi kompetisi untuk mengoptimalkan manuver dan daya dorong robot di arena."
+    ],
+    result: "Robot siap bertanding dengan sistem kelistrikan dan mekanik yang telah diuji, didukung strategi manuver yang disusun bersama tim.",
+    tags: ["Radio Control", "Robotika", "Troubleshooting", "Kerja Tim"],
+    role: "Anggota Tim",
+    link: ""
+  },
+  {
+    id: "sistem-motor-listrik",
+    title: "Perancangan Sistem Motor Listrik",
+    category: "Proyek Kuliah",
+    period: "Nov – Des 2025",
+    org: "Proyek Instalasi Tenaga Listrik",
+    location: "Yogyakarta",
+    icon: "⚙️",
+    colors: ["#6366f1", "#8b5cf6"],
+    short: "Merancang wiring dan rangkaian kontrol motor listrik dengan simulasi FluidSIM.",
+    description: "Proyek mata kuliah Instalasi Tenaga Listrik untuk merancang sistem kendali motor listrik, mulai dari rangkaian kontrol hingga pengawatannya, lalu mengujinya lewat simulasi.",
+    background: "Kesalahan pengawatan pada sistem motor dapat membuat motor gagal beroperasi atau merusak peralatan, sehingga rancangan perlu diuji dalam simulasi sebelum diterapkan.",
+    tasks: [
+      "Merancang wiring sistem motor listrik menggunakan FluidSIM sebagai simulasi rangkaian kontrol dan pengawatan.",
+      "Mengoperasikan dan menguji simulasi untuk memastikan sistem berjalan sesuai prinsip kerja yang direncanakan."
+    ],
+    result: "Rangkaian kontrol dan pengawatan motor listrik yang berjalan sesuai prinsip kerja yang direncanakan dalam simulasi.",
+    tags: ["FluidSIM", "Rangkaian Kontrol", "Wiring Motor"],
+    role: "Perancang",
+    link: ""
+  },
+  {
+    id: "distribusi-sumba",
+    title: "Analisis Sistem Distribusi Listrik Wilayah Sumba",
+    category: "Proyek Kuliah",
+    period: "Nov – Des 2025",
+    org: "Proyek Distribusi Tenaga Listrik",
+    location: "Yogyakarta",
+    icon: "🔌",
+    colors: ["#10b981", "#0ea5e9"],
+    short: "Memodelkan dan mengevaluasi jaringan distribusi wilayah Sumba menggunakan PowerFactory.",
+    description: "Proyek mata kuliah Distribusi Tenaga Listrik untuk memodelkan jaringan distribusi di wilayah Sumba, menilai performanya, lalu menyusun usulan perbaikan.",
+    background: "Jaringan distribusi yang kurang optimal dapat menurunkan kualitas dan keandalan pasokan listrik ke pelanggan, sehingga performanya perlu dievaluasi berdasarkan hasil simulasi.",
+    tasks: [
+      "Memodelkan jaringan distribusi tenaga listrik menggunakan PowerFactory sebagai dasar analisis sistem.",
+      "Melakukan studi dan evaluasi performa jaringan distribusi wilayah Sumba berdasarkan hasil simulasi.",
+      "Menyusun usulan perbaikan dan konfigurasi ulang jaringan untuk meningkatkan efektivitas dan keandalan sistem."
+    ],
+    result: "Model jaringan distribusi wilayah Sumba beserta usulan perbaikan dan konfigurasi ulang untuk meningkatkan efektivitas dan keandalan sistem.",
+    tags: ["PowerFactory", "Analisis Jaringan", "Konfigurasi Ulang"],
+    role: "Analis Sistem",
+    link: ""
+  },
+  {
+    id: "uv-otomatis-tanaman",
+    title: "Sinar UV Otomatis untuk Tanaman",
+    category: "Proyek Kuliah",
+    period: "Feb – Jun 2025",
+    org: "Proyek Kerja Bengkel",
+    location: "Yogyakarta",
+    icon: "🌱",
+    colors: ["#22c55e", "#a855f7"],
+    short: "Alat penyinaran UV otomatis berbasis Arduino dengan PCB rancangan sendiri.",
+    description: "Proyek mata kuliah Kerja Bengkel untuk membuat alat penyinaran UV bagi tanaman yang bekerja otomatis, mulai dari desain PCB, pemrograman, hingga pengujian prototipe.",
+    background: "Tanaman membutuhkan penyinaran yang cukup dan teratur. Alat otomatis membantu menjaga jadwal penyinaran tanpa perlu dinyalakan dan dimatikan secara manual.",
+    tasks: [
+      "Merancang desain wiring PCB menggunakan EasyEDA sebagai dasar implementasi rangkaian alat.",
+      "Memprogram Arduino untuk mengotomatisasi sistem sesuai skenario operasi yang direncanakan.",
+      "Menguji prototipe secara langsung untuk memastikan lampu UV berfungsi efektif dan memenuhi kebutuhan penyinaran tanaman."
+    ],
+    result: "Prototipe alat penyinaran UV otomatis yang berfungsi efektif dan memenuhi kebutuhan penyinaran tanaman.",
+    tags: ["Arduino", "EasyEDA", "Desain PCB", "Prototipe"],
+    role: "Perancang & Programmer",
+    link: ""
+  }
+];
+/* ================= AKHIR BAGIAN DATA ================= */
+
+const $ = (s) => document.querySelector(s);
+const grad = (c) => `linear-gradient(135deg, ${c[0]}, ${c[1]})`;
+
+function fillProfile() {
+  $("#logo").innerHTML = `⚡ ${PROFILE.nickname}<span>.</span>`;
+  $("#heroBadge").textContent = PROFILE.badge;
+  $("#heroName").textContent = PROFILE.name;
+  $("#heroRole").textContent = PROFILE.role;
+  $("#heroTagline").textContent = PROFILE.tagline;
+  $("#heroField").textContent = PROFILE.field;
+  $("#heroLoc").textContent = PROFILE.location;
+  $("#footName").textContent = PROFILE.name;
+  $("#year").textContent = new Date().getFullYear();
+
+  const toolCount = SKILLS.filter(g => !g.soft).reduce((n, g) => n + g.items.length, 0);
+  $("#heroStats").innerHTML = `
+    <div><strong>${PROJECTS.length}</strong><small>Pengalaman & Proyek</small></div>
+    <div><strong>${PROFILE.education.gpa.split(" ")[0]}</strong><small>IPK</small></div>
+    <div><strong>${toolCount}</strong><small>Software Dikuasai</small></div>`;
+
+  $("#aboutText").innerHTML = PROFILE.about.map(p => `<p>${p}</p>`).join("");
+  $("#timeline").innerHTML = TIMELINE.map(t => `
+    <div class="timeline-item"><small>${t.year}</small><h4>${t.title}</h4><p>${t.desc}</p></div>`).join("");
+
+  const e = PROFILE.education;
+  $("#eduCard").innerHTML = `
+    <div class="edu-icon">🎓</div>
+    <div><strong>${e.school}</strong><small>${e.program}</small><small>${e.period} · IPK ${e.gpa}</small></div>`;
+
+  $("#skills").innerHTML = SKILLS.map(g => `
+    <div class="skill-group">
+      <h4>${g.icon} ${g.group}</h4>
+      <div class="chips">${g.items.map(i => `<span class="chip ${g.soft ? "soft" : ""}">${i}</span>`).join("")}</div>
+    </div>`).join("");
+
+  $("#contactInfo").innerHTML = `
+    <a class="info-card" href="mailto:${PROFILE.email}"><div class="info-icon">✉️</div><div><small>Email</small><strong>${PROFILE.email}</strong></div></a>
+    <a class="info-card" href="https://wa.me/${PROFILE.whatsapp}" target="_blank"><div class="info-icon">📱</div><div><small>Telepon / WhatsApp</small><strong>${PROFILE.phone}</strong></div></a>
+    <div class="info-card"><div class="info-icon">📍</div><div><small>Lokasi</small><strong>${PROFILE.location}</strong></div></div>
+    ${PROFILE.linkedin ? `<a class="info-card" href="${PROFILE.linkedin}" target="_blank"><div class="info-icon">🔗</div><div><small>LinkedIn</small><strong>Lihat profil</strong></div></a>` : ""}`;
+}
+
+let activeFilter = "Semua";
+function renderFilters() {
+  const cats = ["Semua", ...new Set(PROJECTS.map(p => p.category))];
+  $("#filters").innerHTML = cats.map(c =>
+    `<button class="filter-btn ${c === activeFilter ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+  document.querySelectorAll(".filter-btn").forEach(b => b.onclick = () => {
+    activeFilter = b.dataset.cat; renderFilters(); renderProjects();
+  });
+}
+function renderProjects() {
+  const list = activeFilter === "Semua" ? PROJECTS : PROJECTS.filter(p => p.category === activeFilter);
+  $("#projectGrid").innerHTML = list.map(p => `
+    <article class="project-card">
+      <a href="#/project/${p.id}" class="thumb" style="background:${grad(p.colors)}">
+        <span class="cat">${p.category}</span>${p.icon}
+      </a>
+      <div class="project-body">
+        <div class="meta">${p.period} · ${p.location}</div>
+        <h3>${p.title}</h3>
+        <div class="org">${p.org}</div>
+        <p class="short">${p.short}</p>
+        <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        <a href="#/project/${p.id}" class="read-more">Lihat Detail →</a>
+      </div>
+    </article>`).join("");
+}
+
+function renderDetail(id) {
+  const i = PROJECTS.findIndex(p => p.id === id);
+  if (i === -1) {
+    $("#detailContent").innerHTML = `<a href="#projects" class="back-link">← Kembali</a><h2>Data tidak ditemukan.</h2>`;
+    return;
+  }
+  const p = PROJECTS[i];
+  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = PROJECTS[(i + 1) % PROJECTS.length];
+
+  $("#detailContent").innerHTML = `
+    <a href="#projects" class="back-link">← Kembali ke semua pengalaman</a>
+    <div class="detail-banner" style="background:${grad(p.colors)}">
+      <div class="icon">${p.icon}</div>
+      <div>
+        <small>${p.category} · ${p.period}</small>
+        <h1>${p.title}</h1>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-main">
+        <p>${p.description}</p>
+        <h3>Latar Belakang</h3>
+        <p>${p.background}</p>
+        <h3>Yang Saya Kerjakan</h3>
+        <ul>${p.tasks.map(t => `<li>${t}</li>`).join("")}</ul>
+        <h3>Hasil</h3>
+        <p>${p.result}</p>
+      </div>
+      <aside>
+        <div class="side-card">
+          <div class="side-row"><small>Instansi / Kegiatan</small><strong>${p.org}</strong></div>
+          <div class="side-row"><small>Peran</small><strong>${p.role}</strong></div>
+          <div class="side-row"><small>Waktu</small><strong>${p.period}</strong></div>
+          <div class="side-row"><small>Lokasi</small><strong>${p.location}</strong></div>
+          <div class="side-row"><small>Bidang & Alat</small>
+            <div class="tags" style="margin:8px 0 0">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          </div>
+          ${p.link ? `<a href="${p.link}" target="_blank" class="btn btn-primary">Lihat Laporan ↗</a>` : ""}
+          <a href="#contact" class="btn btn-outline">Diskusikan Proyek Ini</a>
+        </div>
+      </aside>
+    </div>
+    <div class="nav-projects">
+      <a href="#/project/${prev.id}"><small>← Sebelumnya</small><strong>${prev.title}</strong></a>
+      <a href="#/project/${next.id}" class="next"><small>Berikutnya →</small><strong>${next.title}</strong></a>
+    </div>`;
+}
+
+function router() {
+  const hash = location.hash || "#home";
+  $("#navLinks").classList.remove("open");
+  if (hash.startsWith("#/project/")) {
+    $("#main-view").style.display = "none";
+    $("#detail-view").style.display = "block";
+    renderDetail(decodeURIComponent(hash.replace("#/project/", "")));
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setActive("projects");
+  } else {
+    const wasHidden = $("#main-view").style.display === "none";
+    $("#main-view").style.display = "block";
+    $("#detail-view").style.display = "none";
+    const target = document.getElementById(hash.slice(1));
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: wasHidden ? "instant" : "smooth" }));
+    observeReveal();
+  }
+}
+window.addEventListener("hashchange", router);
+
+function setActive(id) {
+  document.querySelectorAll(".nav-links a").forEach(a => a.classList.toggle("active", a.dataset.link === id));
+}
+window.addEventListener("scroll", () => {
+  if ($("#main-view").style.display === "none") return;
+  let current = "home";
+  ["home", "projects", "about", "contact"].forEach(id => {
+    if (document.getElementById(id).getBoundingClientRect().top <= 120) current = id;
+  });
+  setActive(current);
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); });
+}, { threshold: 0.15 });
+function observeReveal() { document.querySelectorAll(".reveal").forEach(el => io.observe(el)); }
+
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("#themeBtn").textContent = t === "dark" ? "☀️" : "🌙";
+  try { localStorage.setItem("theme", t); } catch (e) {}
+}
+$("#themeBtn").onclick = () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+$("#menuBtn").onclick = () => $("#navLinks").classList.toggle("open");
+
+$("#contactForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#fName"), email = $("#fEmail"), msg = $("#fMsg");
+  const checks = [
+    [name, name.value.trim().length > 0],
+    [email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())],
+    [msg, msg.value.trim().length >= 10]
+  ];
+  let ok = true;
+  checks.forEach(([el, valid]) => {
+    el.nextElementSibling.style.display = valid ? "none" : "block";
+    if (!valid) ok = false;
+  });
+  if (!ok) return;
+  const subject = encodeURIComponent(`Pesan dari ${name.value.trim()}`);
+  const body = encodeURIComponent(`${msg.value.trim()}\n\nDari: ${name.value.trim()} (${email.value.trim()})`);
+  $("#formMsg").style.display = "block";
+  window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+  e.target.reset();
+});
+
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
+applyTheme(savedTheme);
+fillProfile();
+renderFilters();
+renderProjects();
+router();
+</script>
+</body>
+</html>
